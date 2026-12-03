@@ -1,5 +1,7 @@
 # Cocos-deployment
 
+[![Model service](https://github.com/DEAL-US/Cocos-deployment/actions/workflows/model-service.yml/badge.svg)](https://github.com/DEAL-US/Cocos-deployment/actions/workflows/model-service.yml)
+
 Deployment of [Cocos](https://github.com/DEAL-US/Cocos) together with the bio service that runs its assembly and annotation jobs, a mock of that service for development, and the model service that runs the prediction models that do not run in Cocos itself.
 
 | Folder or file      | What                                                                                         |

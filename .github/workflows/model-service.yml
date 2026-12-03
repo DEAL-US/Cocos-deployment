@@ -1,0 +1,26 @@
+name: Model service
+
+# Builds the image of the model service and runs its tests inside it, as its README says: those of
+# AMRFinderPlus need the resources of AMRrules that the image installs
+on:
+  push:
+    branches: [ "main" ]
+    paths: [ "model-service/**", ".github/workflows/model-service.yml" ]
+  pull_request:
+    branches: [ "main" ]
+    paths: [ "model-service/**", ".github/workflows/model-service.yml" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./model-service
+    steps:
+    - uses: actions/checkout@v5
+    - name: Build the image
+      run: docker build --tag model-service:ci .
+    - name: Run the tests in the image
+      run: >-
+        docker run --rm -u root -v "$PWD:/src" -w /src model-service:ci
+        sh -c "pip install --quiet -r requirements-dev.txt && python -m pytest"
