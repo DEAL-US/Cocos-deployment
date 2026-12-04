@@ -103,7 +103,7 @@ class DockerDeployer:
         """Prepare and check .env.prod with the setup script of Cocos, which says what is missing."""
         print("\nChecking .env.prod...")
         result = subprocess.run(
-            [sys.executable, str(self.setup_prod_script)],
+            [sys.executable, str(self.setup_prod_script), "--check-only"],
             check=False,
         )
         return result.returncode == 0
