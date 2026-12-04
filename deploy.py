@@ -598,6 +598,13 @@ def main():
     if args.prod and (args.mock or args.expose_api):
         parser.error("--prod uses the real bio-service and does not publish its API")
 
+    # The bio service, the model service and the development stack of Cocos mount folders of this
+    # machine, so they run as the user who runs this script (except root), unless COCOS_UID and
+    # COCOS_GID are already set. Without getuid (Windows), the compose files use 1000.
+    if hasattr(os, "getuid") and os.getuid() != 0:
+        os.environ.setdefault("COCOS_UID", str(os.getuid()))
+        os.environ.setdefault("COCOS_GID", str(os.getgid()))
+
     project_root = Path(__file__).parent
     deployer = DockerDeployer(project_root)
 

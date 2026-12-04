@@ -34,8 +34,11 @@ RUN for setup in /app/tools/*/setup.sh; do \
 
 ENV PATH=/opt/conda/envs/service_env/bin:$PATH
 
-# Create non-root user for security
-RUN useradd -m -u 1000 modeluser && \
+# Create non-root user for security, with the UID and GID of the owner of the mounted ./data
+# folders (deploy.py passes those of whoever runs it). -o accepts IDs that the image already uses.
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -o -g "$GID" modeluser && useradd -m -o -u "$UID" -g "$GID" modeluser && \
     mkdir -p /data/workdir /data/databases && \
     chown -R modeluser:modeluser /app /data
 

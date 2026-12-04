@@ -1,6 +1,14 @@
 # The same project name as deploy.py, also when this file is used on its own
 name: bio-service
 
+# The image runs as the owner of the mounted ./data folders: deploy.py passes the UID and GID of
+# whoever runs it (1000 by default)
+x-build: &build
+  context: .
+  args:
+    UID: ${COCOS_UID:-1000}
+    GID: ${COCOS_GID:-1000}
+
 services:
   redis:
     image: redis:8-alpine
@@ -17,7 +25,7 @@ services:
       - cocos-network
 
   bio-assembly-api:
-    build: .
+    build: *build
     container_name: bio-assembly-api
     depends_on:
       redis:
@@ -58,7 +66,7 @@ services:
 
   # Celery worker for running assembly and annotation jobs
   celery-worker:
-    build: .
+    build: *build
     container_name: bio-celery-worker
     volumes:
       - ./data/db-${BAKTA_DB_TYPE:-light}:/data/bakta_db
@@ -88,7 +96,7 @@ services:
       - cocos-network
 
   celery-beat:
-    build: .
+    build: *build
     container_name: bio-celery-beat
     depends_on:
       redis:
@@ -116,7 +124,7 @@ services:
       - cocos-network
 
   celery-maintenance-worker:
-    build: .
+    build: *build
     container_name: bio-celery-maintenance-worker
     depends_on:
       redis:
@@ -146,7 +154,7 @@ services:
 
   # Optional: Flower for Celery monitoring (access at http://localhost:5555). You can have it running by adding the "monitoring" profile when starting the stack (e.g. `docker-compose --profile monitoring up --build`)
   flower:
-    build: .
+    build: *build
     container_name: bio-flower
     depends_on:
       - redis

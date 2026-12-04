@@ -1,6 +1,14 @@
 # The same project name as deploy.py, also when this file is used on its own
 name: model-service
 
+# The image runs as the owner of the mounted ./data folders: deploy.py passes the UID and GID of
+# whoever runs it (1000 by default)
+x-build: &build
+  context: .
+  args:
+    UID: ${COCOS_UID:-1000}
+    GID: ${COCOS_GID:-1000}
+
 services:
   model-redis:
     image: redis:8-alpine
@@ -17,7 +25,7 @@ services:
       - cocos-network
 
   model-api:
-    build: .
+    build: *build
     container_name: model-api
     depends_on:
       model-redis:
@@ -44,7 +52,7 @@ services:
 
   # Runs the prediction jobs
   model-worker:
-    build: .
+    build: *build
     container_name: model-worker
     depends_on:
       model-redis:

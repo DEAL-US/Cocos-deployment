@@ -47,6 +47,8 @@ From the root of the repository:
 
 `--no-build` skips rebuilding the images. `deploy.py` creates the Docker network `cocos-network`, which the stacks share, if it does not exist, and stops the bio service or the mock that is not used. The model service always runs, also with `--mock`: its tools are light, so it has no mock.
 
+The bio service, the model service and the development stack of Cocos write to folders of this machine (`data/` and the code), so their containers run as the user who runs `deploy.py`, or as UID 1000 when it runs as root or on Windows. To use another user, set `COCOS_UID` and `COCOS_GID` before running it.
+
 The development stack of Cocos is described in its [development guide](https://github.com/DEAL-US/Cocos/blob/main/docs/development.md), and the production one in its [production guide](https://github.com/DEAL-US/Cocos/blob/main/docs/production.md). Before deploying for production, `--prod` runs the setup script of Cocos on `cocos/.env.prod`: it creates the file if needed, generates its secrets and stops if a required value is still missing (such as the domain).
 
 | Service             | Address                                                    |
