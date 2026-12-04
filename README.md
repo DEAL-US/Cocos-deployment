@@ -58,6 +58,31 @@ The development stack of Cocos is described in its [development guide](https://g
 | Bio service         | `http://bio-assembly-api:8000`, only inside `cocos-network` (and `127.0.0.1:8000` with `--expose-api`) |
 | Model service       | `http://model-api:8000`, only inside `cocos-network` (and `127.0.0.1:8002` with `--expose-api`) |
 
+### Local adjustments
+
+To adapt a stack to a machine without changing its files (fewer threads, other resource limits, a cgroup…), write the changes in a Docker Compose override file next to its compose file. `deploy.py` adds it when it exists, and Git ignores it:
+
+| Stack                     | Override file                                   |
+| ------------------------- | ----------------------------------------------- |
+| Bio service               | `bio-service/docker-compose.override.yml`       |
+| Model service             | `model-service/docker-compose.override.yml`     |
+| Cocos, development        | `cocos/docker/docker-compose.override.yml`      |
+| Cocos, production         | `cocos/docker/docker-compose.prod.override.yml` |
+
+For example, to give the worker of the model service a single process and two CPUs:
+
+```yaml
+services:
+  model-worker:
+    command: ["celery", "-A", "tasks", "worker", "--loglevel=info", "--concurrency=1"]
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+```
+
+Each file only has the values it changes: Docker Compose [merges](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) it with the compose file.
+
 ## Bio Service
 
 The bio service assembles Illumina reads with SPAdes and ONT reads with Raven or Flye, and annotates assemblies with Bakta, which runs AMRFinderPlus. An ONT assembly uses the assembler it asks for (`?assembler=raven` or `?assembler=flye`), or `DEFAULT_ONT_ASSEMBLER` otherwise. Each job reports the versions of the tools and databases it used, and `GET /tools` lists what a new job would use: under `assembly`, the default assembler of each technology, and under `assemblers`, every installed one.

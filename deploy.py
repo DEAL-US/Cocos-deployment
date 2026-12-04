@@ -29,6 +29,16 @@ import sys
 from pathlib import Path
 
 
+def local_overrides(compose_file: Path) -> tuple[Path, ...]:
+    """
+    The local adjustments of a compose file, if they exist: docker-compose.override.yml next to
+    docker-compose.yml, or docker-compose.prod.override.yml next to docker-compose.prod.yml.
+    Git ignores them, so each machine keeps its own (resources, cgroup, user...).
+    """
+    override = compose_file.with_name(f"{compose_file.stem}.override.yml")
+    return (override,) if override.exists() else ()
+
+
 class DockerDeployer:
     """Manages Docker deployment for Cocos services."""
 
@@ -269,7 +279,7 @@ class DockerDeployer:
         override_files: tuple[Path, ...] = (),
         env_file: Path | None = None,
     ) -> bool:
-        """Deploy a Docker Compose service, with the override files on top of its compose file."""
+        """Deploy a Docker Compose service, with the override files and the local ones on top of its compose file."""
         print(f"\nDeploying {name}...")
 
         for file in (compose_file, *override_files):
@@ -285,7 +295,7 @@ class DockerDeployer:
         if env_file:
             cmd += ["--env-file", str(env_file)]
 
-        for file in (compose_file, *override_files):
+        for file in (compose_file, *override_files, *local_overrides(compose_file)):
             cmd += ["-f", str(file)]
 
         cmd += [
@@ -335,8 +345,8 @@ class DockerDeployer:
                 "docker",
                 "compose",
                 *(["--env-file", str(env_file)] if env_file else []),
-                "-f",
-                str(compose_file),
+                *(arg for file in (compose_file, *local_overrides(compose_file))
+                  for arg in ("-f", str(file))),
                 "-p",
                 project,
                 "down",
