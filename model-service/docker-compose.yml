@@ -1,8 +1,6 @@
 # The same project name as deploy.py, also when this file is used on its own
 name: model-service
 
-# The image runs as the owner of the mounted ./data folders: deploy.py passes the UID and GID of
-# whoever runs it (1000 by default)
 x-build: &build
   context: .
   args:

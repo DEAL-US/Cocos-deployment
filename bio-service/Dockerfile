@@ -18,8 +18,7 @@ RUN conda run -n bio_env pip install redis==8.1.0 celery==5.6.3 flower==2.2.0
 SHELL ["conda", "run", "-n", "bio_env", "/bin/bash", "-c"]
 ENV PATH=/opt/conda/envs/bio_env/bin:$PATH
 
-# Create non-root user for security, with the UID and GID of the owner of the mounted ./data
-# folders (deploy.py passes those of whoever runs it). -o accepts IDs that the image already uses.
+# Create non-root user for security, as the owner of the mounted ./data
 ARG UID=1000
 ARG GID=1000
 RUN groupadd -o -g "$GID" biouser && useradd -m -o -u "$UID" -g "$GID" biouser && \

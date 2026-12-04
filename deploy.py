@@ -18,7 +18,7 @@ Options:
                   Download the light or the full Bakta database of the bio service
 """
 
-# Annotations such as Path | None are not evaluated, so it also runs with Python 3.9
+# For annotations such as Path | None with Python 3.9
 from __future__ import annotations
 
 import argparse
@@ -30,11 +30,7 @@ from pathlib import Path
 
 
 def local_overrides(compose_file: Path) -> tuple[Path, ...]:
-    """
-    The local adjustments of a compose file, if they exist: docker-compose.override.yml next to
-    docker-compose.yml, or docker-compose.prod.override.yml next to docker-compose.prod.yml.
-    Git ignores them, so each machine keeps its own (resources, cgroup, user...).
-    """
+    """The local override of a compose file (docker-compose[.prod].override.yml), if it exists."""
     override = compose_file.with_name(f"{compose_file.stem}.override.yml")
     return (override,) if override.exists() else ()
 
@@ -279,7 +275,7 @@ class DockerDeployer:
         override_files: tuple[Path, ...] = (),
         env_file: Path | None = None,
     ) -> bool:
-        """Deploy a Docker Compose service, with the override files and the local ones on top of its compose file."""
+        """Deploy a Docker Compose service, with the override files on top of its compose file."""
         print(f"\nDeploying {name}...")
 
         for file in (compose_file, *override_files):
@@ -608,9 +604,7 @@ def main():
     if args.prod and (args.mock or args.expose_api):
         parser.error("--prod uses the real bio-service and does not publish its API")
 
-    # The bio service, the model service and the development stack of Cocos mount folders of this
-    # machine, so they run as the user who runs this script (except root), unless COCOS_UID and
-    # COCOS_GID are already set. Without getuid (Windows), the compose files use 1000.
+    # The containers that mount folders of this machine run as its user (not on Windows or as root)
     if hasattr(os, "getuid") and os.getuid() != 0:
         os.environ.setdefault("COCOS_UID", str(os.getuid()))
         os.environ.setdefault("COCOS_GID", str(os.getgid()))

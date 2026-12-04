@@ -11,5 +11,4 @@ model-service/data
 bio-service/test-data
 memoria
 bio-service/.env
-# Local adjustments of each machine, which deploy.py adds to the compose files
 docker-compose*.override.yml
