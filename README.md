@@ -15,7 +15,7 @@ Deployment of [Cocos](https://github.com/DEAL-US/Cocos) together with the bio se
 ## Requirements
 
 - Docker, with Docker Compose.
-- Python 3, to run `deploy.py`.
+- Python 3.9 or later, to run `deploy.py`.
 - For the real bio service, a Bakta database, which `deploy.py` can download (see [Bakta database](#bakta-database)). The mock does not need it.
 
 Clone the repository with its submodule:

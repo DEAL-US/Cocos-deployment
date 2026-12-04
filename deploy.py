@@ -18,6 +18,9 @@ Options:
                   Download the light or the full Bakta database of the bio service
 """
 
+# Annotations such as Path | None are not evaluated, so it also runs with Python 3.9
+from __future__ import annotations
+
 import argparse
 import os
 import shutil
