@@ -53,7 +53,7 @@ The development stack of Cocos is described in its [development guide](https://g
 
 | Service             | Address                                                    |
 | ------------------- | ---------------------------------------------------------- |
-| Cocos               | `http://localhost:8080` (development) or `http://localhost`, port 80, or its domain (production) |
+| Cocos               | `http://localhost:8080` (development) or `http://localhost`, port 80 (`COCOS_HTTP_PORT` in `cocos/.env.prod`), or its domain (production) |
 | Mock of the service | `http://localhost:8001`, only from this machine            |
 | Bio service         | `http://bio-assembly-api:8000`, only inside `cocos-network` (and `127.0.0.1:8000` with `--expose-api`) |
 | Model service       | `http://model-api:8000`, only inside `cocos-network` (and `127.0.0.1:8002` with `--expose-api`) |
