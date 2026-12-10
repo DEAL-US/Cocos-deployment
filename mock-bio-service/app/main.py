@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query, Response
 
 from .config import DEFAULT_DURATION, get_behavior
-from .jobs import ERROR_KINDS, create_job, get_job, get_status
+from .jobs import ERROR_KINDS, create_job, delete_job, get_job, get_status
 from .mock_data import (
     ANNOTATION_SOFTWARE,
     ASSEMBLY_SOFTWARE,
@@ -97,6 +97,14 @@ def job_status(job_id: str):
         "status": status,
         "software": job.software,
     }
+
+
+@app.delete("/jobs/{job_id}")
+def job_delete(job_id: str):
+    if not delete_job(job_id):
+        raise HTTPException(status_code=404, detail="Mock job not found")
+    log(f"DELETE {job_id}")
+    return {"message": "Job deleted successfully"}
 
 
 @app.get("/tools")

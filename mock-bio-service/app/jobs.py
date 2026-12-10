@@ -40,6 +40,10 @@ def get_job(job_id: str) -> MockJob | None:
     return _jobs.get(job_id)
 
 
+def delete_job(job_id: str) -> bool:
+    return _jobs.pop(job_id, None) is not None
+
+
 # Why a failed job failed, like the error_kind of the real service
 ERROR_KINDS = {"fail": "input", "fail_resources": "resources"}
 
