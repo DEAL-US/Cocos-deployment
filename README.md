@@ -242,6 +242,6 @@ The mock has the same API as the bio service and answers at once with example re
 
 ## License
 
-Free software under the [GNU General Public License v3](LICENSE).
+Free software under the [GNU Affero General Public License v3](LICENSE).
 
 The services run third-party tools (Bakta, SPAdes, Raven, Flye, AMRFinderPlus, AMRrules) as separate programs, each under its own license. The image of the model service includes data of [CARD](https://card.mcmaster.ca), which is not covered by this license: its ontology is under CC BY 4.0, and its other data is free for academic, government and non-profit use only, under the [terms of CARD](https://card.mcmaster.ca/about). Commercial use needs a license from McMaster University.
