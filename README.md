@@ -168,7 +168,7 @@ The soft limit stops a job cleanly, and the hard one stops it by force if it is 
 
 The model service runs the prediction models that do not run in Cocos itself. Each tool has its own conda environment, so tools with conflicting dependencies share one image.
 
-In Cocos, each model of the service is a folder with only its descriptor, which says where its jobs go (see [Extending Cocos](https://github.com/DEAL-US/Cocos/blob/main/docs/extending.md#add-models-that-run-in-the-model-service)). Cocos uses this API:
+In Cocos, each model of the service is a folder with only its descriptor, which says where its jobs go (see [Extending Cocos](https://github.com/DEAL-US/Cocos/blob/main/docs/extending.md#add-a-model-that-runs-in-the-model-service)). Cocos uses this API:
 
 | Endpoint                | What                                                                     |
 | ----------------------- | ------------------------------------------------------------------------ |
