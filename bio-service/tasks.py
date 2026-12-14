@@ -65,6 +65,9 @@ celery_app.conf.update(
     task_acks_late=True,  # Acknowledge after task completes (not before)
     task_reject_on_worker_lost=True,  # Requeue if worker dies
     task_track_started=True,
+    # Redis gives an unacknowledged task to a worker again after this time: it must be longer
+    # than the longest task, or a long assembly would run twice.
+    broker_transport_options={"visibility_timeout": max(ASSEMBLY_HARD_TIMEOUT, ANNOTATION_HARD_TIMEOUT) + 3600},
     # Worker settings
     worker_prefetch_multiplier=1,  # Only fetch 1 task at a time per worker
     worker_concurrency=int(os.getenv("CELERY_CONCURRENCY", "2")),
