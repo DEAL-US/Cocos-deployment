@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+title: "Cocos-deployment"
+message: "If you use this deployment of Cocos in your research, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Quirós"
+    given-names: "María"
+    orcid: "https://orcid.org/0009-0005-7434-9883"
+    affiliation: "University of Seville"
+  - family-names: "Sola"
+    given-names: "Fernando"
+    orcid: "https://orcid.org/0000-0003-1685-3270"
+    affiliation: "University of Seville"
+  - family-names: "Ayala"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0003-2095-1009"
+    affiliation: "University of Seville"
+  - family-names: "Hernández"
+    given-names: "Inma"
+    orcid: "https://orcid.org/0000-0001-8920-6635"
+    affiliation: "University of Seville"
+  - family-names: "Ruiz"
+    given-names: "David"
+    orcid: "https://orcid.org/0000-0003-4460-5493"
+    affiliation: "University of Seville"
+abstract: >-
+  Deployment of Cocos, an open-source web framework that brings antimicrobial resistance (AMR)
+  prediction models to clinicians, together with the services it needs. It includes Cocos as a
+  Git submodule, a bio service that assembles reads and annotates assemblies, and a model service
+  that runs the prediction models with their own environment, such as AMRFinderPlus with the
+  expert rules of AMRrules. A single script starts the three parts together.
+keywords:
+  - antimicrobial resistance
+  - deployment
+  - Docker
+  - genome assembly
+  - genome annotation
+  - AMRFinderPlus
+version: "1.0.0"
+repository-code: "https://github.com/DEAL-US/Cocos-deployment"
+url: "https://deal-us.github.io/Cocos/"
+license: AGPL-3.0-only
